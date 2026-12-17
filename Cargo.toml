@@ -1,0 +1,21 @@
+[package]
+name = "stagelinq"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "StageLinQ, the network protocol of Denon DJ / Engine DJ units: find units, read their decks, mixer, StateMap and BeatInfo"
+license = "AGPL-3.0-only"
+repository = "https://github.com/benedikt-weyer/stagelinq"
+readme = "README.md"
+keywords = ["stagelinq", "denon", "engine-dj", "dj", "protocol"]
+categories = ["network-programming", "multimedia::audio"]
+exclude = [".github", "flake.nix", "flake.lock", ".envrc"]
+
+[dependencies]
+if-addrs = "0.16"
+serde_json = "1"
+socket2 = "0.6"
+tokio = { version = "1.54.1", features = ["net", "io-util", "time", "sync", "rt", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
